@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vumundzuku-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/vumundzuku?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:Theodore@14@rikhotso}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        #dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+app:
+  file-upload-dir: ./uploads
+  jwt-secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  jwt-expiration-ms: 86400000
